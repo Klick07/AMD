@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Intervene — Predictive Craving Intervention | Stop Cravings Before They Start</title>
+  <meta name="description" content="Intervene uses AI to predict your cravings before they happen and delivers a single, personalized nudge at the right moment. Not tracking. Intervening.">
+  <meta name="keywords" content="craving prediction, behavioral health, AI health, predictive intervention, health tech">
+  <meta name="theme-color" content="#06060b">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <a href="#" class="navbar-brand">
+        <span class="logo-icon">⚡</span>
+        Intervene
+      </a>
+      <ul class="navbar-links">
+        <li><a href="#how-it-works">How It Works</a></li>
+        <li><a href="#simulator">Simulator</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+      </ul>
+      <a href="#early-access" class="navbar-cta">Get Early Access</a>
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Nav -->
+  <div class="mobile-nav" id="mobileNav">
+    <span class="mobile-nav-close" id="mobileNavClose">&times;</span>
+    <a href="#how-it-works" onclick="closeMobileNav()">How It Works</a>
+    <a href="#simulator" onclick="closeMobileNav()">Simulator</a>
+    <a href="#features" onclick="closeMobileNav()">Features</a>
+    <a href="#pricing" onclick="closeMobileNav()">Pricing</a>
+    <a href="#early-access" class="btn-primary" onclick="closeMobileNav()">Get Early Access</a>
+  </div>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="hero">
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-eyebrow reveal">
+          <span class="dot"></span>
+          Behavioral prediction engine
+        </div>
+        <h1 class="reveal reveal-delay-1">
+          <span class="line">Stop cravings</span>
+          <span class="line"><span class="highlight">before they start.</span></span>
+        </h1>
+        <p class="hero-description reveal reveal-delay-2">
+          Intervene predicts your cravings using sleep, stress, and meal timing — then sends a single, personalized nudge before you make an unhealthy choice.
+        </p>
+        <div class="hero-buttons reveal reveal-delay-3">
+          <a href="#early-access" class="btn-primary">
+            Get Early Access
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a href="#how-it-works" class="btn-secondary">
+            See How It Works
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 3v10M4 9l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+        <div class="hero-stats reveal reveal-delay-4">
+          <div class="hero-stat">
+            <div class="value">87%</div>
+            <div class="label">Prediction accuracy</div>
+          </div>
+          <div class="hero-stat">
+            <div class="value">30min</div>
+            <div class="label">Early warning</div>
+          </div>
+          <div class="hero-stat">
+            <div class="value">3.2×</div>
+            <div class="label">Better than willpower</div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual reveal reveal-delay-2">
+        <div class="hero-glow"></div>
+        <img src="assets/hero-mockup.png" alt="Intervene notification mockup showing a craving prediction alert" class="hero-mockup">
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== HOW IT WORKS (TIMELINE) ===== -->
+  <section class="timeline-section" id="how-it-works">
+    <div class="container">
+      <div class="timeline-header">
+        <div class="section-label reveal">⏱ How It Works</div>
+        <h2 class="section-title reveal reveal-delay-1">The 30-minute window<br>where decisions change</h2>
+        <p class="section-subtitle reveal reveal-delay-2">Every craving follows a predictable timeline. We intercept it at the exact right moment.</p>
+      </div>
+
+      <div class="timeline">
+        <div class="timeline-line"></div>
+        <div class="timeline-line-fill" id="timelineFill"></div>
+
+        <div class="timeline-item reveal">
+          <div class="timeline-marker">📡</div>
+          <div class="timeline-content">
+            <div class="timeline-time">T − 60 min</div>
+            <h3 class="timeline-title">Passive Signal Collection</h3>
+            <p class="timeline-desc">Heart rate, sleep data, calendar stress, and meal timing are quietly gathered in the background. Zero input from you.</p>
+          </div>
+          <div class="timeline-content" style="visibility:hidden"></div>
+        </div>
+
+        <div class="timeline-item reveal">
+          <div class="timeline-marker">🧮</div>
+          <div class="timeline-content" style="visibility:hidden"></div>
+          <div class="timeline-content">
+            <div class="timeline-time">T − 40 min</div>
+            <h3 class="timeline-title">Craving Probability Calculated</h3>
+            <p class="timeline-desc">On-device ML processes your signals. A craving type (sweet, salty, comfort) and probability score emerge.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item reveal">
+          <div class="timeline-marker">🔔</div>
+          <div class="timeline-content">
+            <div class="timeline-time">T − 30 min</div>
+            <h3 class="timeline-title">Personalized Nudge Delivered</h3>
+            <p class="timeline-desc">One notification. Not generic advice — a specific, contextual suggestion tailored to your current state.</p>
+          </div>
+          <div class="timeline-content" style="visibility:hidden"></div>
+        </div>
+
+        <div class="timeline-item reveal">
+          <div class="timeline-marker">🎯</div>
+          <div class="timeline-content" style="visibility:hidden"></div>
+          <div class="timeline-content">
+            <div class="timeline-time">T + 0</div>
+            <h3 class="timeline-title">Decision Moment Intercepted</h3>
+            <p class="timeline-desc">The craving arrives — but you've already acted. The intervention happened before the decision.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item reveal">
+          <div class="timeline-marker">🧠</div>
+          <div class="timeline-content">
+            <div class="timeline-time">T + 15 min</div>
+            <h3 class="timeline-title">Outcome Logged & Learned</h3>
+            <p class="timeline-desc">Did the nudge work? The system learns from your response and refines future predictions.</p>
+          </div>
+          <div class="timeline-content" style="visibility:hidden"></div>
+        </div>
+      </div>
+
+      <div class="timeline-emphasis reveal">
+        <p>"This is where behavior actually changes — <span class="text-gradient">before the decision.</span>"</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== LIVE SIMULATOR ===== -->
+  <section class="simulator-section" id="simulator">
+    <div class="container">
+      <div class="simulator-header">
+        <div class="section-label reveal">🧪 Live Simulator</div>
+        <h2 class="section-title reveal reveal-delay-1">See your craving risk<br>in real time</h2>
+        <p class="section-subtitle reveal reveal-delay-2">Adjust the inputs below to see how small context changes affect your predicted craving probability.</p>
+      </div>
+
+      <div class="simulator-card reveal reveal-delay-3">
+        <div class="simulator-topbar">
+          <div class="dot-group"><span></span><span></span><span></span></div>
+          <span class="title">intervene.ai — craving prediction simulator</span>
+          <div style="width:52px"></div>
+        </div>
+        <div class="simulator-body">
+          <div class="simulator-inputs">
+            <h3>Your Context</h3>
+
+            <div class="sim-input-group">
+              <label>
+                Sleep Quality
+                <span class="val" id="sleepVal">6 hrs</span>
+              </label>
+              <input type="range" class="sim-slider" id="sleepSlider" min="3" max="9" value="6" step="0.5">
+            </div>
+
+            <div class="sim-input-group">
+              <label>
+                Meeting Stress Load
+                <span class="val" id="stressVal">Medium</span>
+              </label>
+              <input type="range" class="sim-slider" id="stressSlider" min="0" max="4" value="2" step="1">
+            </div>
+
+            <div class="sim-input-group">
+              <label>
+                Hours Since Last Meal
+                <span class="val" id="mealVal">3h</span>
+              </label>
+              <input type="range" class="sim-slider" id="mealSlider" min="1" max="8" value="3" step="0.5">
+            </div>
+          </div>
+
+          <div class="simulator-output">
+            <div class="craving-gauge">
+              <svg viewBox="0 0 120 120">
+                <circle class="bg-ring" cx="60" cy="60" r="52" />
+                <circle class="fill-ring" id="gaugeRing" cx="60" cy="60" r="52"
+                  stroke-dasharray="326.73"
+                  stroke-dashoffset="163" />
+              </svg>
+              <div class="gauge-value">
+                <span class="percentage" id="gaugePercent">50%</span>
+                <span class="label">Craving Risk</span>
+              </div>
+            </div>
+
+            <div class="craving-type">
+              Likely craving: <strong id="cravingType">Sweet</strong>
+            </div>
+
+            <div class="nudge-preview" id="nudgePreview">
+              <div class="nudge-icon">🔔</div>
+              <div id="nudgeText">You might crave something sweet in ~30 min. Try a handful of almonds with dark chocolate.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== WHY IT WORKS ===== -->
+  <section class="science-section" id="science">
+    <div class="container">
+      <div class="science-header">
+        <div class="section-label reveal">🧬 Behavioral Science</div>
+        <h2 class="section-title reveal reveal-delay-1">Why it actually works</h2>
+        <p class="section-subtitle reveal reveal-delay-2">Built on decades of behavioral research. Simplified into one principle: intervene before the decision, not after.</p>
+      </div>
+
+      <div class="science-grid">
+        <div class="science-card reveal">
+          <div class="science-icon">⏰</div>
+          <h3>Timing Beats Willpower</h3>
+          <p>Willpower is a depleting resource. The right intervention at the right time outperforms motivation every time.</p>
+          <div class="science-punch">"Not more discipline. Better timing."</div>
+        </div>
+
+        <div class="science-card reveal reveal-delay-1">
+          <div class="science-icon">☝️</div>
+          <h3>One Suggestion Beats Many Choices</h3>
+          <p>Decision fatigue is real. A single, contextual suggestion eliminates the paradox of choice that derails healthy intentions.</p>
+          <div class="science-punch">"Not tracking. Intervening."</div>
+        </div>
+
+        <div class="science-card reveal reveal-delay-2">
+          <div class="science-icon">🌍</div>
+          <h3>Context Drives Behavior</h3>
+          <p>Your environment, stress level, and physical state predict behavior better than motivation or goals ever could.</p>
+          <div class="science-punch">"Not goals. Context."</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PRODUCT ARCHITECTURE ===== -->
+  <section class="architecture-section" id="architecture">
+    <div class="container">
+      <div class="architecture-header">
+        <div class="section-label reveal">🏗️ Architecture</div>
+        <h2 class="section-title reveal reveal-delay-1">How the system thinks</h2>
+        <p class="section-subtitle reveal reveal-delay-2">Four layers working together to predict, intervene, and learn — all on your device.</p>
+      </div>
+
+      <div class="arch-layers">
+        <div class="arch-layer reveal">
+          <span class="layer-num">1</span>
+          <div class="layer-icon">📡</div>
+          <h3>Signal Layer</h3>
+          <p>Passive data from Apple HealthKit, Google Fit, and your Calendar. No manual input required.</p>
+        </div>
+
+        <div class="arch-layer reveal reveal-delay-1">
+          <span class="layer-num">2</span>
+          <div class="layer-icon">🧠</div>
+          <h3>Prediction Brain</h3>
+          <p>On-device ML model predicting craving probability, type (sweet, salty, comfort), and optimal intervention time.</p>
+        </div>
+
+        <div class="arch-layer reveal reveal-delay-2">
+          <span class="layer-num">3</span>
+          <div class="layer-icon">🔔</div>
+          <h3>Output Layer</h3>
+          <p>Single personalized nudge via notification or WhatsApp. One action. No overwhelm.</p>
+        </div>
+
+        <div class="arch-layer reveal reveal-delay-3">
+          <span class="layer-num">4</span>
+          <div class="layer-icon">🔄</div>
+          <h3>Learning Loop</h3>
+          <p>System improves using your behavior via privacy-safe federated learning. Gets smarter with every outcome.</p>
+        </div>
+      </div>
+
+      <div class="arch-image reveal">
+        <img src="assets/architecture.png" alt="Intervene system architecture diagram">
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FEATURES ===== -->
+  <section class="features-section" id="features">
+    <div class="container">
+      <div class="features-header">
+        <div class="section-label reveal">✨ Features</div>
+        <h2 class="section-title reveal reveal-delay-1">Designed to disappear<br>into your life</h2>
+        <p class="section-subtitle reveal reveal-delay-2">No logging. No friction. Just quiet intelligence that shows up when it matters most.</p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card reveal">
+          <div class="feature-icon">🤫</div>
+          <h3>Passive Tracking</h3>
+          <p>No food photos, no calorie counting, no manual input. Intervene works silently in the background.</p>
+        </div>
+
+        <div class="feature-card reveal reveal-delay-1">
+          <div class="feature-icon">🎯</div>
+          <h3>Personalized Nudges</h3>
+          <p>Not generic health tips. Each nudge is crafted from your unique patterns, timing, and context.</p>
+        </div>
+
+        <div class="feature-card reveal reveal-delay-2">
+          <div class="feature-icon">🍬</div>
+          <h3>Craving Type Detection</h3>
+          <p>Sweet, salty, or comfort? The system identifies what you'll crave before you feel it.</p>
+        </div>
+
+        <div class="feature-card reveal reveal-delay-3">
+          <div class="feature-icon">🔐</div>
+          <h3>On-Device AI</h3>
+          <p>Your data never leaves your phone. All prediction happens locally with privacy-first architecture.</p>
+        </div>
+
+        <div class="feature-card reveal reveal-delay-4">
+          <div class="feature-icon">✨</div>
+          <h3>Zero-Friction Experience</h3>
+          <p>Set it once, forget it exists. Until the moment it matters — then one notification changes everything.</p>
+        </div>
+
+        <div class="feature-card reveal reveal-delay-5">
+          <div class="feature-icon">📊</div>
+          <h3>Craving Insights</h3>
+          <p>Weekly patterns, trigger identification, and trend analysis. Understand your behavior at a deeper level.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== DIFFERENTIATION ===== -->
+  <section class="diff-section" id="compare">
+    <div class="container">
+      <div class="diff-header">
+        <div class="section-label reveal">⚖️ The Difference</div>
+        <h2 class="section-title reveal reveal-delay-1">They react.<br>We intercept.</h2>
+        <p class="section-subtitle reveal reveal-delay-2">Most health tools ask you to track after the fact. Intervene acts before the decision is made.</p>
+      </div>
+
+      <div class="diff-table-wrapper reveal reveal-delay-3">
+        <table class="diff-table">
+          <thead>
+            <tr>
+              <th>Capability</th>
+              <th>Food Trackers</th>
+              <th>Diet Plans</th>
+              <th>Wearables</th>
+              <th>Intervene</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Predicts cravings</td>
+              <td><span class="cross">✗</span></td>
+              <td><span class="cross">✗</span></td>
+              <td><span class="cross">✗</span></td>
+              <td><span class="check">✓</span></td>
+            </tr>
+            <tr>
+              <td>Intervenes before decision</td>
+              <td><span class="cross">✗</span></td>
+              <td><span class="cross">✗</span></td>
+              <td><span class="cross">✗</span></td>
+              <td><span class="check">✓</span></td>
+            </tr>
+            <tr>
+              <td>No manual input required</td>
+              <td><span class="cross">✗</span></td>
+              <td><span class="cross">✗</span></td>
+              <td><span class="check">✓</span></td>
+              <td><span class="check">✓</span></td>
+            </tr>
+            <tr>
+              <td>Personalized to context</td>
+              <td><span class="cross">✗</span></td>
+              <td><span class="cross">✗</span></td>
+              <td><span class="cross">✗</span></td>
+              <td><span class="check">✓</span></td>
+            </tr>
+            <tr>
+              <td>On-device privacy</td>
+              <td><span class="cross">✗</span></td>
+              <td><span class="cross">✗</span></td>
+              <td>Partial</td>
+              <td><span class="check">✓</span></td>
+            </tr>
+            <tr>
+              <td>Learns and adapts</td>
+              <td><span class="cross">✗</span></td>
+              <td><span class="cross">✗</span></td>
+              <td>Basic</td>
+              <td><span class="check">✓</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="diff-position reveal">
+        <p>"Intervene acts <span>BEFORE</span> the decision. Everyone else acts after."</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PRICING ===== -->
+  <section class="pricing-section" id="pricing">
+    <div class="container">
+      <div class="pricing-header">
+        <div class="section-label reveal">💎 Pricing</div>
+        <h2 class="section-title reveal reveal-delay-1">Start free. Scale when ready.</h2>
+        <p class="section-subtitle reveal reveal-delay-2">No contracts. No hidden fees. Cancel anytime.</p>
+      </div>
+
+      <div class="pricing-grid">
+        <div class="pricing-card reveal">
+          <h3>Free</h3>
+          <p class="plan-desc">Get started with core prediction</p>
+          <div class="pricing-price">
+            <span class="amount">₹0</span>
+            <span class="period"> / forever</span>
+          </div>
+          <ul class="pricing-features">
+            <li><span class="check-icon">✓</span> 3 nudges per week</li>
+            <li><span class="check-icon">✓</span> Basic craving tracking</li>
+            <li><span class="check-icon">✓</span> Sleep & meal analysis</li>
+            <li><span class="check-icon">✓</span> On-device AI</li>
+          </ul>
+          <button class="pricing-btn outline">Get Started Free</button>
+        </div>
+
+        <div class="pricing-card featured reveal reveal-delay-1">
+          <div class="pricing-badge">Most Popular</div>
+          <h3>Pro</h3>
+          <p class="plan-desc">Full predictive power, unlimited</p>
+          <div class="pricing-price">
+            <span class="amount">₹249</span>
+            <span class="period"> / month</span>
+          </div>
+          <ul class="pricing-features">
+            <li><span class="check-icon">✓</span> Unlimited nudges</li>
+            <li><span class="check-icon">✓</span> Wearable integration</li>
+            <li><span class="check-icon">✓</span> Deep craving insights</li>
+            <li><span class="check-icon">✓</span> Calendar integration</li>
+            <li><span class="check-icon">✓</span> Priority learning model</li>
+          </ul>
+          <button class="pricing-btn filled">Start 14-Day Trial</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PRIVACY ===== -->
+  <section class="privacy-section" id="privacy">
+    <div class="container">
+      <div class="privacy-header">
+        <div class="section-label reveal">🛡️ Privacy First</div>
+        <h2 class="section-title reveal reveal-delay-1">Your data stays yours.<br>Period.</h2>
+        <p class="section-subtitle reveal reveal-delay-2">Privacy isn't our disclaimer. It's our architecture.</p>
+      </div>
+
+      <div class="privacy-grid">
+        <div class="privacy-card reveal">
+          <div class="privacy-icon">📱</div>
+          <h3>On-Device Processing</h3>
+          <p>All AI prediction runs locally on your phone. Your data never touches our servers.</p>
+        </div>
+
+        <div class="privacy-card reveal reveal-delay-1">
+          <div class="privacy-icon">🚫</div>
+          <h3>No Raw Data Shared</h3>
+          <p>No personal health data, meal logs, or biometrics are ever transmitted or stored externally.</p>
+        </div>
+
+        <div class="privacy-card reveal reveal-delay-2">
+          <div class="privacy-icon">🔄</div>
+          <h3>Federated Learning</h3>
+          <p>The model improves across users without anyone's raw data ever leaving their device. Privacy by design.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FUTURE VISION ===== -->
+  <section class="vision-section" id="vision">
+    <div class="container">
+      <div class="vision-header">
+        <div class="section-label reveal">🔮 The Roadmap</div>
+        <h2 class="section-title reveal reveal-delay-1">Where we're headed</h2>
+        <p class="section-subtitle reveal reveal-delay-2">Today: craving intervention. Tomorrow: a full behavioral health operating system.</p>
+      </div>
+
+      <div class="vision-grid">
+        <div class="vision-card reveal">
+          <div class="vision-icon">⌚</div>
+          <h3>Smartwatch Nudges</h3>
+          <p>Haptic interventions on your wrist, even more discreet.</p>
+          <span class="vision-tag">Q3 2026</span>
+        </div>
+
+        <div class="vision-card reveal reveal-delay-1">
+          <div class="vision-icon">🎙️</div>
+          <h3>Voice Interventions</h3>
+          <p>Calm, AI-guided micro-moments through earbuds.</p>
+          <span class="vision-tag">Q4 2026</span>
+        </div>
+
+        <div class="vision-card reveal reveal-delay-2">
+          <div class="vision-icon">🛵</div>
+          <h3>Delivery Interception</h3>
+          <p>Nudge before you open that food delivery app.</p>
+          <span class="vision-tag">2027</span>
+        </div>
+
+        <div class="vision-card reveal reveal-delay-3">
+          <div class="vision-icon">🧬</div>
+          <h3>Behavioral Health OS</h3>
+          <p>Full-spectrum behavioral prediction beyond food.</p>
+          <span class="vision-tag">Vision</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FINAL CTA ===== -->
+  <section class="final-cta" id="early-access">
+    <div class="container">
+      <div class="final-cta-inner">
+        <div class="section-label reveal">🚀 Early Access</div>
+        <h2 class="reveal reveal-delay-1">Your next craving is<br><span class="text-gradient">already predictable.</span></h2>
+        <p class="reveal reveal-delay-2">Join the first wave of people who act before the decision, not after. Be among the first to experience predictive behavioral health.</p>
+        <a href="#" class="btn-primary reveal reveal-delay-3" id="ctaButton">
+          Join Early Access
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <p class="early-access-note reveal reveal-delay-4">Free to start · No credit card required · Cancel anytime</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-brand">
+        <span class="logo-icon">⚡</span>
+        Intervene
+      </div>
+      <p class="footer-copy">&copy; 2026 Intervene Health Technologies. All rights reserved.</p>
+      <ul class="footer-links">
+        <li><a href="#">Privacy</a></li>
+        <li><a href="#">Terms</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
